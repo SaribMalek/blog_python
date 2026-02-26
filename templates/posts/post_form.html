@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit Post{% else %}Create Post{% endif %} | InkCraft{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1 class="page-title">{% if object %}Edit Post{% else %}Create Post{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit">Save</button>
+            <a class="btn btn-ghost" href="{% url 'post_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

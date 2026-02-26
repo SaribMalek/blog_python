@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Signup | InkCraft{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1 class="page-title">Create Account</h1>
+    <p class="hero-subtitle">Join and start publishing in minutes.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit">Create Account</button>
+            <a class="btn btn-ghost" href="{% url 'login' %}">Already have an account</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Delete Post | InkCraft{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1 class="page-title">Delete Post</h1>
+    <p class="prose">Are you sure you want to delete <strong>{{ object.title }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button class="btn btn-danger" type="submit">Yes, Delete</button>
+            <a class="btn btn-ghost" href="{% url 'post_detail' object.pk %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

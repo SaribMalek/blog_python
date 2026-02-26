@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}All Posts | InkCraft{% endblock %}
+{% block content %}
+<section class="card">
+    <h1 class="hero-title">Stories, ideas, and clean writing</h1>
+    <p class="hero-subtitle">A focused space for publishing posts and starting discussions.</p>
+
+    <div class="list-stack">
+        {% for post in posts %}
+            <article class="post-card">
+                <a class="post-title-link" href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
+                <p class="meta">By {{ post.author.username }} on {{ post.created_at|date:'M d, Y H:i' }}</p>
+                <p class="prose">{{ post.content|truncatechars:220 }}</p>
+            </article>
+        {% empty %}
+            <p class="empty-note">No posts yet. Create the first one.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

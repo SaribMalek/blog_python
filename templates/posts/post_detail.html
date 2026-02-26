@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.title }} | InkCraft{% endblock %}
+{% block content %}
+<article class="card">
+    <h1 class="page-title">{{ object.title }}</h1>
+    <p class="meta">By {{ object.author.username }} on {{ object.created_at|date:'M d, Y H:i' }}</p>
+    <div class="prose">{{ object.content|linebreaks }}</div>
+
+    {% if user == object.author %}
+        <div class="actions">
+            <a class="btn btn-ghost" href="{% url 'post_update' object.pk %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'post_delete' object.pk %}">Delete</a>
+        </div>
+    {% endif %}
+
+    <hr class="divider">
+    <h2>Comments</h2>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'add_comment' object.pk %}">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit">Add Comment</button>
+        </form>
+    {% else %}
+        <p class="empty-note"><a href="{% url 'login' %}">Login</a> to add a comment.</p>
+    {% endif %}
+
+    <div class="comment-list">
+        {% for comment in object.comments.all %}
+            <section class="comment">
+                <div class="prose">{{ comment.body|linebreaks }}</div>
+                <p class="meta">{{ comment.author.username }} on {{ comment.created_at|date:'M d, Y H:i' }}</p>
+                {% if user == comment.author or user == object.author %}
+                    <form class="inline-form" method="post" action="{% url 'delete_comment' object.pk comment.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-ghost" type="submit">Delete Comment</button>
+                    </form>
+                {% endif %}
+            </section>
+        {% empty %}
+            <p class="empty-note">No comments yet.</p>
+        {% endfor %}
+    </div>
+</article>
+{% endblock %}
